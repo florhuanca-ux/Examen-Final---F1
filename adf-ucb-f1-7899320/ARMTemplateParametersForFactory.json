@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-ucb-f1-7899320"
+		},
+		"ls_blob_raw_connectionString": {
+			"value": ""
+		},
+		"ls_sql_dw_formula_1_connectionString": {
+			"value": ""
+		}
+	}
+}
