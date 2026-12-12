@@ -15,10 +15,21 @@
 					"name": "srcConstructors"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_constructors",
+						"type": "DatasetReference"
+					},
+					"name": "sinkSilverConstructors"
+				}
+			],
 			"transformations": [
 				{
 					"name": "dcLimpieza"
+				},
+				{
+					"name": "selColumnas"
 				}
 			],
 			"scriptLines": [
@@ -35,7 +46,40 @@
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> srcConstructors",
 				"srcConstructors derive(constructor_id = toInteger(trim(constructorId)),",
-				"          columna1 = ERROR_FUNCTION('')) ~> dcLimpieza"
+				"          constructor_ref = lower(trim(constructorRef)),",
+				"          constructor_name = trim(name),",
+				"          nationality = iif(isNull(nationality) || trim(nationality)=='' || upper(trim(nationality))=='NULL', 'Unknown', initCap(lower(trim(nationality))))) ~> dcLimpieza",
+				"dcLimpieza select(mapColumn(",
+				"          nationality,",
+				"          constructor_id,",
+				"          constructor_ref,",
+				"          constructor_name",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selColumnas",
+				"selColumnas sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          constructor_id as integer,",
+				"          constructor_ref as string,",
+				"          constructor_name as string,",
+				"          nationality as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     truncate:true,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          constructor_id,",
+				"          constructor_ref,",
+				"          constructor_name,",
+				"          nationality",
+				"     )) ~> sinkSilverConstructors"
 			]
 		}
 	}
