@@ -1,0 +1,123 @@
+{
+	"name": "df_silver_drivers",
+	"properties": {
+		"folder": {
+			"name": "silver"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "ds_bronze_drivers",
+						"type": "DatasetReference"
+					},
+					"name": "srcDrivers"
+				}
+			],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "ds_silver_drivers",
+						"type": "DatasetReference"
+					},
+					"name": "sinkSilverDrivers"
+				}
+			],
+			"transformations": [
+				{
+					"name": "dcLimpieza"
+				},
+				{
+					"name": "dcNombreCompleto"
+				},
+				{
+					"name": "winDuplicados"
+				},
+				{
+					"name": "filSinDuplicados"
+				},
+				{
+					"name": "selColumnas"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          driverId as string,",
+				"          driverRef as string,",
+				"          number as string,",
+				"          code as string,",
+				"          forename as string,",
+				"          surname as string,",
+				"          dob as string,",
+				"          nationality as string,",
+				"          url as string,",
+				"          {_loaded_at} as timestamp",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> srcDrivers",
+				"srcDrivers derive(driver_id = toInteger(trim(driverId)),",
+				"          driver_ref = lower(trim(driverRef)),",
+				"          permanent_number = toShort(trim(number)),",
+				"          driver_code = iif(trim(code)=='\\\\N', toString(null()), upper(trim(code))),",
+				"          forename_c = iif(trim(forename)==upper(trim(forename)) || trim(forename)==lower(trim(forename)), initCap(lower(trim(forename))), trim(forename)),",
+				"          surname_c = iif(trim(surname)==upper(trim(surname)) || trim(surname)==lower(trim(surname)), initCap(lower(trim(surname))), trim(surname)),",
+				"          nationality_c = initCap(lower(trim(nationality))),",
+				"          dob_c = case(   like(trim(dob), '____-__-__'), toDate(trim(dob), 'yyyy-MM-dd'),   like(trim(dob), '____/__/__'), toDate(trim(dob), 'yyyy/MM/dd'),   like(trim(dob), '__/__/____'), toDate(trim(dob), 'dd/MM/yyyy'),   like(trim(dob), '__-__-____'), toDate(trim(dob), 'MM-dd-yyyy'),   toDate(trim(dob), 'dd-MMM-yyyy') )) ~> dcLimpieza",
+				"dcLimpieza derive(full_name = concat(forename_c, ' ', surname_c)) ~> dcNombreCompleto",
+				"dcNombreCompleto window(over(driver_id),",
+				"     asc(driver_id, true),",
+				"     rn = rowNumber()) ~> winDuplicados",
+				"winDuplicados filter(rn == 1) ~> filSinDuplicados",
+				"filSinDuplicados select(mapColumn(",
+				"          driver_id,",
+				"          driver_ref,",
+				"          permanent_number,",
+				"          driver_code,",
+				"          forename_c,",
+				"          surname_c,",
+				"          nationality_c,",
+				"          dob_c,",
+				"          full_name",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> selColumnas",
+				"selColumnas sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          driver_id as integer,",
+				"          driver_ref as string,",
+				"          permanent_number as integer,",
+				"          driver_code as string,",
+				"          forename as string,",
+				"          surname as string,",
+				"          full_name as string,",
+				"          dob as date,",
+				"          nationality as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     truncate:true,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          driver_id,",
+				"          driver_ref,",
+				"          permanent_number,",
+				"          driver_code,",
+				"          forename = forename_c,",
+				"          surname = surname_c,",
+				"          full_name,",
+				"          dob = dob_c,",
+				"          nationality = nationality_c",
+				"     )) ~> sinkSilverDrivers"
+			]
+		}
+	}
+}
