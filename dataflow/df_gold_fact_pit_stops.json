@@ -293,7 +293,7 @@
 				"     pickup: 'any',",
 				"     broadcast: 'auto')~> lkDimCircuit",
 				"lkDimCircuit derive(date_sk = toInteger(toString(r_race_date, 'yyyyMMdd'))) ~> dcFecha",
-				"dcFecha filter(isNull(race_sk) && !isNull(driver_sk) && !isNull(constructor_sk) && !isNull(circuit_sk)) ~> filClavesOk",
+				"dcFecha filter(!isNull(race_sk) && !isNull(driver_sk) && !isNull(constructor_sk) && !isNull(circuit_sk)) ~> filClavesOk",
 				"filClavesOk sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
