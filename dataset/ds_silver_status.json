@@ -12,42 +12,21 @@
 		"type": "AzureSqlTable",
 		"schema": [
 			{
-				"name": "circuit_id",
+				"name": "status_id",
 				"type": "int",
 				"precision": 10
 			},
 			{
-				"name": "circuit_ref",
+				"name": "status_description",
 				"type": "varchar"
 			},
 			{
-				"name": "circuit_name",
-				"type": "nvarchar"
+				"name": "status_category",
+				"type": "varchar"
 			},
 			{
-				"name": "location",
-				"type": "nvarchar"
-			},
-			{
-				"name": "country",
-				"type": "nvarchar"
-			},
-			{
-				"name": "latitude",
-				"type": "decimal",
-				"precision": 9,
-				"scale": 6
-			},
-			{
-				"name": "longitude",
-				"type": "decimal",
-				"precision": 9,
-				"scale": 6
-			},
-			{
-				"name": "altitude_m",
-				"type": "int",
-				"precision": 10
+				"name": "is_finished_flag",
+				"type": "bit"
 			}
 		],
 		"typeProperties": {

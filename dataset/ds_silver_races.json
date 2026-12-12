@@ -12,42 +12,37 @@
 		"type": "AzureSqlTable",
 		"schema": [
 			{
+				"name": "race_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "season_year",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "round_number",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
 				"name": "circuit_id",
 				"type": "int",
 				"precision": 10
 			},
 			{
-				"name": "circuit_ref",
-				"type": "varchar"
-			},
-			{
-				"name": "circuit_name",
+				"name": "race_name",
 				"type": "nvarchar"
 			},
 			{
-				"name": "location",
-				"type": "nvarchar"
+				"name": "race_date",
+				"type": "date"
 			},
 			{
-				"name": "country",
-				"type": "nvarchar"
-			},
-			{
-				"name": "latitude",
-				"type": "decimal",
-				"precision": 9,
-				"scale": 6
-			},
-			{
-				"name": "longitude",
-				"type": "decimal",
-				"precision": 9,
-				"scale": 6
-			},
-			{
-				"name": "altitude_m",
-				"type": "int",
-				"precision": 10
+				"name": "race_time_utc",
+				"type": "time",
+				"scale": 0
 			}
 		],
 		"typeProperties": {

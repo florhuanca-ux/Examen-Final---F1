@@ -24,11 +24,19 @@
 		},
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "raceId",
 				"type": "String"
 			},
 			{
-				"name": "circuitRef",
+				"name": "year",
+				"type": "String"
+			},
+			{
+				"name": "round",
+				"type": "String"
+			},
+			{
+				"name": "circuitId",
 				"type": "String"
 			},
 			{
@@ -36,27 +44,55 @@
 				"type": "String"
 			},
 			{
-				"name": "location",
+				"name": "date",
 				"type": "String"
 			},
 			{
-				"name": "country",
-				"type": "String"
-			},
-			{
-				"name": "lat",
-				"type": "String"
-			},
-			{
-				"name": "lng",
-				"type": "String"
-			},
-			{
-				"name": "alt",
+				"name": "time",
 				"type": "String"
 			},
 			{
 				"name": "url",
+				"type": "String"
+			},
+			{
+				"name": "fp1_date",
+				"type": "String"
+			},
+			{
+				"name": "fp1_time",
+				"type": "String"
+			},
+			{
+				"name": "fp2_date",
+				"type": "String"
+			},
+			{
+				"name": "fp2_time",
+				"type": "String"
+			},
+			{
+				"name": "fp3_date",
+				"type": "String"
+			},
+			{
+				"name": "fp3_time",
+				"type": "String"
+			},
+			{
+				"name": "quali_date",
+				"type": "String"
+			},
+			{
+				"name": "quali_time",
+				"type": "String"
+			},
+			{
+				"name": "sprint_date",
+				"type": "String"
+			},
+			{
+				"name": "sprint_time",
 				"type": "String"
 			}
 		]

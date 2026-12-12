@@ -24,35 +24,35 @@
 		},
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "driverId",
 				"type": "String"
 			},
 			{
-				"name": "circuitRef",
+				"name": "driverRef",
 				"type": "String"
 			},
 			{
-				"name": "name",
+				"name": "number",
 				"type": "String"
 			},
 			{
-				"name": "location",
+				"name": "code",
 				"type": "String"
 			},
 			{
-				"name": "country",
+				"name": "forename",
 				"type": "String"
 			},
 			{
-				"name": "lat",
+				"name": "surname",
 				"type": "String"
 			},
 			{
-				"name": "lng",
+				"name": "dob",
 				"type": "String"
 			},
 			{
-				"name": "alt",
+				"name": "nationality",
 				"type": "String"
 			},
 			{

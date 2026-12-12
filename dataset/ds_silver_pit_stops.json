@@ -12,42 +12,40 @@
 		"type": "AzureSqlTable",
 		"schema": [
 			{
-				"name": "circuit_id",
+				"name": "race_id",
 				"type": "int",
 				"precision": 10
 			},
 			{
-				"name": "circuit_ref",
-				"type": "varchar"
-			},
-			{
-				"name": "circuit_name",
-				"type": "nvarchar"
-			},
-			{
-				"name": "location",
-				"type": "nvarchar"
-			},
-			{
-				"name": "country",
-				"type": "nvarchar"
-			},
-			{
-				"name": "latitude",
-				"type": "decimal",
-				"precision": 9,
-				"scale": 6
-			},
-			{
-				"name": "longitude",
-				"type": "decimal",
-				"precision": 9,
-				"scale": 6
-			},
-			{
-				"name": "altitude_m",
+				"name": "driver_id",
 				"type": "int",
 				"precision": 10
+			},
+			{
+				"name": "stop_number",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "lap_number",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "local_time",
+				"type": "time",
+				"scale": 0
+			},
+			{
+				"name": "duration_ms",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "duration_sec",
+				"type": "decimal",
+				"precision": 8,
+				"scale": 3
 			}
 		],
 		"typeProperties": {

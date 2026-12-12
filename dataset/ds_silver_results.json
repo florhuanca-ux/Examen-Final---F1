@@ -12,40 +12,88 @@
 		"type": "AzureSqlTable",
 		"schema": [
 			{
-				"name": "circuit_id",
+				"name": "result_id",
 				"type": "int",
 				"precision": 10
 			},
 			{
-				"name": "circuit_ref",
+				"name": "race_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "driver_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "constructor_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "car_number",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "grid_position",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "final_position",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "position_text",
 				"type": "varchar"
 			},
 			{
-				"name": "circuit_name",
-				"type": "nvarchar"
+				"name": "position_order",
+				"type": "smallint",
+				"precision": 5
 			},
 			{
-				"name": "location",
-				"type": "nvarchar"
-			},
-			{
-				"name": "country",
-				"type": "nvarchar"
-			},
-			{
-				"name": "latitude",
+				"name": "points",
 				"type": "decimal",
-				"precision": 9,
-				"scale": 6
+				"precision": 6,
+				"scale": 2
 			},
 			{
-				"name": "longitude",
+				"name": "laps_completed",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "race_time_ms",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "fastest_lap_number",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "fastest_lap_rank",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "fastest_lap_ms",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "fastest_lap_speed_kph",
 				"type": "decimal",
-				"precision": 9,
-				"scale": 6
+				"precision": 6,
+				"scale": 3
 			},
 			{
-				"name": "altitude_m",
+				"name": "status_id",
 				"type": "int",
 				"precision": 10
 			}

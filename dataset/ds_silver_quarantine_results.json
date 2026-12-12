@@ -12,42 +12,42 @@
 		"type": "AzureSqlTable",
 		"schema": [
 			{
-				"name": "circuit_id",
-				"type": "int",
-				"precision": 10
+				"name": "quarantine_id",
+				"type": "bigint",
+				"precision": 19
 			},
 			{
-				"name": "circuit_ref",
+				"name": "raw_result_id",
 				"type": "varchar"
 			},
 			{
-				"name": "circuit_name",
-				"type": "nvarchar"
+				"name": "raw_race_id",
+				"type": "varchar"
 			},
 			{
-				"name": "location",
-				"type": "nvarchar"
+				"name": "raw_driver_id",
+				"type": "varchar"
 			},
 			{
-				"name": "country",
-				"type": "nvarchar"
+				"name": "raw_constructor_id",
+				"type": "varchar"
 			},
 			{
-				"name": "latitude",
-				"type": "decimal",
-				"precision": 9,
-				"scale": 6
+				"name": "raw_points",
+				"type": "varchar"
 			},
 			{
-				"name": "longitude",
-				"type": "decimal",
-				"precision": 9,
-				"scale": 6
+				"name": "quarantine_reason",
+				"type": "varchar"
 			},
 			{
-				"name": "altitude_m",
-				"type": "int",
-				"precision": 10
+				"name": "_source_file",
+				"type": "varchar"
+			},
+			{
+				"name": "_rejected_at",
+				"type": "datetime2",
+				"scale": 0
 			}
 		],
 		"typeProperties": {

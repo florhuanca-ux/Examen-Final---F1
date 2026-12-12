@@ -12,11 +12,11 @@
 		"type": "AzureSqlTable",
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "constructorId",
 				"type": "nvarchar"
 			},
 			{
-				"name": "circuitRef",
+				"name": "constructorRef",
 				"type": "nvarchar"
 			},
 			{
@@ -24,23 +24,7 @@
 				"type": "nvarchar"
 			},
 			{
-				"name": "location",
-				"type": "nvarchar"
-			},
-			{
-				"name": "country",
-				"type": "nvarchar"
-			},
-			{
-				"name": "lat",
-				"type": "nvarchar"
-			},
-			{
-				"name": "lng",
-				"type": "nvarchar"
-			},
-			{
-				"name": "alt",
+				"name": "nationality",
 				"type": "nvarchar"
 			},
 			{

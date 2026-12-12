@@ -12,11 +12,19 @@
 		"type": "AzureSqlTable",
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "raceId",
 				"type": "nvarchar"
 			},
 			{
-				"name": "circuitRef",
+				"name": "year",
+				"type": "nvarchar"
+			},
+			{
+				"name": "round",
+				"type": "nvarchar"
+			},
+			{
+				"name": "circuitId",
 				"type": "nvarchar"
 			},
 			{
@@ -24,27 +32,55 @@
 				"type": "nvarchar"
 			},
 			{
-				"name": "location",
+				"name": "date",
 				"type": "nvarchar"
 			},
 			{
-				"name": "country",
-				"type": "nvarchar"
-			},
-			{
-				"name": "lat",
-				"type": "nvarchar"
-			},
-			{
-				"name": "lng",
-				"type": "nvarchar"
-			},
-			{
-				"name": "alt",
+				"name": "time",
 				"type": "nvarchar"
 			},
 			{
 				"name": "url",
+				"type": "nvarchar"
+			},
+			{
+				"name": "fp1_date",
+				"type": "nvarchar"
+			},
+			{
+				"name": "fp1_time",
+				"type": "nvarchar"
+			},
+			{
+				"name": "fp2_date",
+				"type": "nvarchar"
+			},
+			{
+				"name": "fp2_time",
+				"type": "nvarchar"
+			},
+			{
+				"name": "fp3_date",
+				"type": "nvarchar"
+			},
+			{
+				"name": "fp3_time",
+				"type": "nvarchar"
+			},
+			{
+				"name": "quali_date",
+				"type": "nvarchar"
+			},
+			{
+				"name": "quali_time",
+				"type": "nvarchar"
+			},
+			{
+				"name": "sprint_date",
+				"type": "nvarchar"
+			},
+			{
+				"name": "sprint_time",
 				"type": "nvarchar"
 			},
 			{

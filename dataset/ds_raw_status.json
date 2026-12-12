@@ -24,39 +24,11 @@
 		},
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "statusId",
 				"type": "String"
 			},
 			{
-				"name": "circuitRef",
-				"type": "String"
-			},
-			{
-				"name": "name",
-				"type": "String"
-			},
-			{
-				"name": "location",
-				"type": "String"
-			},
-			{
-				"name": "country",
-				"type": "String"
-			},
-			{
-				"name": "lat",
-				"type": "String"
-			},
-			{
-				"name": "lng",
-				"type": "String"
-			},
-			{
-				"name": "alt",
-				"type": "String"
-			},
-			{
-				"name": "url",
+				"name": "status",
 				"type": "String"
 			}
 		]

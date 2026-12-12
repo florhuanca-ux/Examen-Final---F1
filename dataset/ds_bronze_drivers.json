@@ -12,35 +12,35 @@
 		"type": "AzureSqlTable",
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "driverId",
 				"type": "nvarchar"
 			},
 			{
-				"name": "circuitRef",
+				"name": "driverRef",
 				"type": "nvarchar"
 			},
 			{
-				"name": "name",
+				"name": "number",
 				"type": "nvarchar"
 			},
 			{
-				"name": "location",
+				"name": "code",
 				"type": "nvarchar"
 			},
 			{
-				"name": "country",
+				"name": "forename",
 				"type": "nvarchar"
 			},
 			{
-				"name": "lat",
+				"name": "surname",
 				"type": "nvarchar"
 			},
 			{
-				"name": "lng",
+				"name": "dob",
 				"type": "nvarchar"
 			},
 			{
-				"name": "alt",
+				"name": "nationality",
 				"type": "nvarchar"
 			},
 			{

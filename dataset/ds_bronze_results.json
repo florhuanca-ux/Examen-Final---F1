@@ -12,39 +12,75 @@
 		"type": "AzureSqlTable",
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "resultId",
 				"type": "nvarchar"
 			},
 			{
-				"name": "circuitRef",
+				"name": "raceId",
 				"type": "nvarchar"
 			},
 			{
-				"name": "name",
+				"name": "driverId",
 				"type": "nvarchar"
 			},
 			{
-				"name": "location",
+				"name": "constructorId",
 				"type": "nvarchar"
 			},
 			{
-				"name": "country",
+				"name": "number",
 				"type": "nvarchar"
 			},
 			{
-				"name": "lat",
+				"name": "grid",
 				"type": "nvarchar"
 			},
 			{
-				"name": "lng",
+				"name": "position",
 				"type": "nvarchar"
 			},
 			{
-				"name": "alt",
+				"name": "positionText",
 				"type": "nvarchar"
 			},
 			{
-				"name": "url",
+				"name": "positionOrder",
+				"type": "nvarchar"
+			},
+			{
+				"name": "points",
+				"type": "nvarchar"
+			},
+			{
+				"name": "laps",
+				"type": "nvarchar"
+			},
+			{
+				"name": "time",
+				"type": "nvarchar"
+			},
+			{
+				"name": "milliseconds",
+				"type": "nvarchar"
+			},
+			{
+				"name": "fastestLap",
+				"type": "nvarchar"
+			},
+			{
+				"name": "rank",
+				"type": "nvarchar"
+			},
+			{
+				"name": "fastestLapTime",
+				"type": "nvarchar"
+			},
+			{
+				"name": "fastestLapSpeed",
+				"type": "nvarchar"
+			},
+			{
+				"name": "statusId",
 				"type": "nvarchar"
 			},
 			{

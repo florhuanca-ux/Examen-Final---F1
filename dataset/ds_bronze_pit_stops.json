@@ -12,39 +12,31 @@
 		"type": "AzureSqlTable",
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "raceId",
 				"type": "nvarchar"
 			},
 			{
-				"name": "circuitRef",
+				"name": "driverId",
 				"type": "nvarchar"
 			},
 			{
-				"name": "name",
+				"name": "stop",
 				"type": "nvarchar"
 			},
 			{
-				"name": "location",
+				"name": "lap",
 				"type": "nvarchar"
 			},
 			{
-				"name": "country",
+				"name": "time",
 				"type": "nvarchar"
 			},
 			{
-				"name": "lat",
+				"name": "duration",
 				"type": "nvarchar"
 			},
 			{
-				"name": "lng",
-				"type": "nvarchar"
-			},
-			{
-				"name": "alt",
-				"type": "nvarchar"
-			},
-			{
-				"name": "url",
+				"name": "milliseconds",
 				"type": "nvarchar"
 			},
 			{

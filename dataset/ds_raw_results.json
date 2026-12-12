@@ -24,39 +24,75 @@
 		},
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "resultId",
 				"type": "String"
 			},
 			{
-				"name": "circuitRef",
+				"name": "raceId",
 				"type": "String"
 			},
 			{
-				"name": "name",
+				"name": "driverId",
 				"type": "String"
 			},
 			{
-				"name": "location",
+				"name": "constructorId",
 				"type": "String"
 			},
 			{
-				"name": "country",
+				"name": "number",
 				"type": "String"
 			},
 			{
-				"name": "lat",
+				"name": "grid",
 				"type": "String"
 			},
 			{
-				"name": "lng",
+				"name": "position",
 				"type": "String"
 			},
 			{
-				"name": "alt",
+				"name": "positionText",
 				"type": "String"
 			},
 			{
-				"name": "url",
+				"name": "positionOrder",
+				"type": "String"
+			},
+			{
+				"name": "points",
+				"type": "String"
+			},
+			{
+				"name": "laps",
+				"type": "String"
+			},
+			{
+				"name": "time",
+				"type": "String"
+			},
+			{
+				"name": "milliseconds",
+				"type": "String"
+			},
+			{
+				"name": "fastestLap",
+				"type": "String"
+			},
+			{
+				"name": "rank",
+				"type": "String"
+			},
+			{
+				"name": "fastestLapTime",
+				"type": "String"
+			},
+			{
+				"name": "fastestLapSpeed",
+				"type": "String"
+			},
+			{
+				"name": "statusId",
 				"type": "String"
 			}
 		]
