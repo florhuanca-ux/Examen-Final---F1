@@ -4573,7 +4573,7 @@
 						"          is_dnf = toShort(iif(ds_is_finished, 0, 1)),",
 						"          positions_gained = iif(grid_position > 0 && !isNull(final_position), toShort(grid_position - final_position), toShort(null())),",
 						"          driver_age_at_race = toDecimal(monthsBetween(toTimestamp(r_race_date), toTimestamp(dd_dob)) / 12, 4, 1)) ~> dcMetricas",
-						"dcMetricas filter(!isNull(race_sk) && !isNull(driver_sk) && !isNull(constructor_sk) && !isNull(circuit_sk) && !isNull(status_sk)) ~> filClavesOk",
+						"dcMetricas filter(!isNull(race_sk) && !isNull(driver_sk) && !isNull(constructor_sk) && !isNull(circuit_sk)) ~> filClavesOk",
 						"filClavesOk sink(allowSchemaDrift: true,",
 						"     validateSchema: false,",
 						"     input(",
